@@ -5345,6 +5345,881 @@ function fbLanguage(language){
  document.getElementById("fb-language-message").textContent=message;
 }
   </script>
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08783e">
+
+<title>FARTHER BRO JOBS | Kenya Jobs, Online Jobs & Software Careers</title>
+
+<meta name="description" content="FARTHER BRO JOBS connects Kenya and international job seekers with employment, remote jobs, software development careers, freelancing opportunities and online earning education.">
+
+<meta name="keywords" content="Kenya jobs, online jobs, remote jobs, software developer jobs Kenya, IT jobs, internships, freelancing, earn money online, FARTHER BRO">
+
+<meta name="author" content="Bukhebi Bramwel - FARTHER BRO">
+
+<meta property="og:title" content="FARTHER BRO JOBS 🇰🇪">
+<meta property="og:description" content="Find Jobs. Learn Skills. Earn Online.">
+<meta property="og:type" content="website">
+
+<style>
+:root {
+ --black:#151515;
+ --red:#c82032;
+ --green:#08783e;
+ --white:#ffffff;
+ --blue:#1769aa;
+ --gold:#e3ad32;
+ --light:#f3f6f4;
+ --gray:#667085;
+ --border:#e0e5e2;
+}
+
+* {
+ box-sizing:border-box;
+}
+
+html {
+ scroll-behavior:smooth;
+ scroll-padding-top:85px;
+}
+
+body {
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--black);
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+a {
+ text-decoration:none;
+}
+
+button,input {
+ font:inherit;
+}
+
+.container {
+ width:min(1150px,94%);
+ margin:auto;
+}
+
+header {
+ background:var(--black);
+ color:white;
+ position:sticky;
+ top:0;
+ z-index:100;
+ border-bottom:4px solid var(--red);
+}
+
+.nav {
+ min-height:70px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:10px 0;
+}
+
+.logo {
+ font-size:21px;
+ font-weight:900;
+ color:white;
+}
+
+.logo span {
+ color:#39c77b;
+}
+
+nav {
+ display:flex;
+ flex-wrap:wrap;
+ gap:13px;
+}
+
+nav a {
+ color:white;
+ font-size:13px;
+ font-weight:bold;
+}
+
+nav a:hover {
+ color:#39c77b;
+}
+
+.hero {
+ background:linear-gradient(130deg,#111,#075e35,#a91929);
+ color:white;
+ text-align:center;
+ padding:65px 18px;
+ border-bottom:6px solid var(--gold);
+}
+
+.flag {
+ height:9px;
+ background:linear-gradient(
+ to right,
+ var(--black) 0 25%,
+ var(--white) 25% 32%,
+ var(--red) 32% 63%,
+ var(--white) 63% 70%,
+ var(--green) 70% 100%
+ );
+}
+
+.hero h1 {
+ font-size:clamp(28px,6vw,49px);
+ line-height:1.2;
+ margin:10px 0;
+}
+
+.hero p {
+ max-width:650px;
+ margin:15px auto;
+ color:#f2f2f2;
+}
+
+.hero-actions {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin-top:25px;
+}
+
+.btn {
+ display:inline-block;
+ padding:12px 20px;
+ border-radius:8px;
+ font-weight:bold;
+ text-align:center;
+ border:0;
+ cursor:pointer;
+}
+
+.btn-green {
+ background:#16a05a;
+ color:white;
+}
+
+.btn-white {
+ background:white;
+ color:#111;
+}
+
+.btn-red {
+ background:var(--red);
+ color:white;
+}
+
+.section {
+ padding:45px 0;
+}
+
+.section-title {
+ text-align:center;
+ margin-bottom:28px;
+}
+
+.section-title h2 {
+ font-size:clamp(23px,4vw,32px);
+ margin-bottom:5px;
+}
+
+.section-title p {
+ color:var(--gray);
+}
+
+.search-box {
+ background:white;
+ padding:20px;
+ border-radius:13px;
+ box-shadow:0 3px 15px #0000000c;
+ max-width:850px;
+ margin:25px auto 0;
+}
+
+.search-row {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.search-row input {
+ flex:1 1 220px;
+ min-width:0;
+ padding:14px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ outline-color:var(--green);
+}
+
+.search-row button {
+ flex:0 0 auto;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+ gap:17px;
+}
+
+.card {
+ background:white;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:20px;
+ box-shadow:0 3px 12px #00000008;
+ min-width:0;
+ transition:transform .2s;
+}
+
+.card:hover {
+ transform:translateY(-3px);
+}
+
+.card h3 {
+ margin-top:0;
+ font-size:19px;
+}
+
+.card p {
+ color:var(--gray);
+ font-size:14px;
+}
+
+.card .icon {
+ font-size:30px;
+}
+
+.card-link {
+ display:inline-block;
+ margin-top:10px;
+ color:var(--green);
+ font-weight:bold;
+}
+
+.job-card {
+ border-left:5px solid var(--green);
+}
+
+.tag {
+ display:inline-block;
+ background:#e9f5ed;
+ color:#08783e;
+ font-size:12px;
+ padding:4px 9px;
+ border-radius:20px;
+ margin:3px;
+ font-weight:bold;
+}
+
+.category {
+ display:inline-block;
+ padding:9px 13px;
+ margin:4px;
+ background:white;
+ color:var(--black);
+ border:1px solid var(--border);
+ border-radius:8px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.category:hover {
+ background:var(--green);
+ color:white;
+}
+
+.earning {
+ border-top:4px solid var(--gold);
+}
+
+.safety {
+ background:#fff8e9;
+ border-left:5px solid var(--gold);
+ padding:18px;
+ border-radius:10px;
+}
+
+.steps {
+ padding-left:22px;
+}
+
+.steps li {
+ margin:12px 0;
+}
+
+.contact-section {
+ background:#102b20;
+ color:white;
+ text-align:center;
+ padding:45px 18px;
+ border-top:5px solid var(--green);
+}
+
+.contact-section p {
+ color:#e4eee8;
+}
+
+.whatsapp {
+ display:inline-block;
+ background:#18a85b;
+ color:white;
+ padding:15px 22px;
+ border-radius:9px;
+ font-weight:bold;
+ margin:10px 0;
+}
+
+footer {
+ background:#111;
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+
+footer p {
+ color:#ccc;
+ font-size:13px;
+}
+
+footer a {
+ color:#51d58b;
+}
+
+.hidden {
+ display:none !important;
+}
+
+.small {
+ font-size:12px;
+ color:var(--gray);
+}
+
+@media(max-width:600px) {
+ .nav {
+  justify-content:center;
+ }
+ nav {
+  justify-content:center;
+  gap:9px;
+ }
+ nav a {
+  font-size:12px;
+ }
+ .hero {
+  padding:45px 14px;
+ }
+ .section {
+  padding:32px 0;
+ }
+ .card {
+  padding:16px;
+ }
+ .search-row button {
+  width:100%;
+ }
+}
+
+@media(min-width:1000px) {
+ .container {
+  width:min(1150px,92%);
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">
+   🇰🇪 FARTHER <span>BRO JOBS</span>
+  </a>
+
+  <nav>
+   <a href="#home">Home</a>
+   <a href="#jobs">Jobs</a>
+   <a href="#software">IT Careers</a>
+   <a href="#online">Earn Online</a>
+   <a href="#learn">Learn</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<div class="flag"></div>
+
+<main>
+
+<!-- HOMEPAGE -->
+
+<section class="hero" id="home">
+ <div class="container">
+  <p>🇰🇪 KENYA • AFRICA • WORLDWIDE 🌍</p>
+
+  <h1>FARTHER BRO JOBS</h1>
+
+  <h2>Find Jobs. Learn Skills. Earn Online.</h2>
+
+  <p>
+   Discover Kenyan jobs, international opportunities,
+   remote work, software development careers and
+   practical online earning education.
+  </p>
+
+  <div class="hero-actions">
+   <a class="btn btn-green" href="#jobs">EXPLORE JOBS</a>
+   <a class="btn btn-white" href="#online">EARN ONLINE</a>
+   <a class="btn btn-red" href="#software">SOFTWARE CAREERS</a>
+  </div>
+ </div>
+</section>
+
+<!-- SEARCH -->
+
+<section class="container">
+ <div class="search-box">
+  <h2>🔎 Search Opportunities</h2>
+
+  <div class="search-row">
+   <input
+    id="jobSearch"
+    type="search"
+    placeholder="Search software, remote, internship..."
+    aria-label="Search opportunities">
+
+   <button class="btn btn-green" onclick="searchJobs()">
+    SEARCH
+   </button>
+  </div>
+
+  <p class="small" id="searchMessage">
+   Search the opportunity categories below.
+  </p>
+ </div>
+</section>
+
+<!-- JOBS -->
+
+<section class="section container" id="jobs">
+ <div class="section-title">
+  <h2>💼 ALL ONLINE JOB OPPORTUNITIES</h2>
+  <p>Explore employment and recruitment platforms.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card job-card searchable">
+   <div class="icon">🇰🇪</div>
+   <h3>Kenya Jobs</h3>
+   <p>Discover employment opportunities in Kenya.</p>
+   <a class="card-link" href="https://www.brightermonday.co.ke/" target="_blank" rel="noopener">BrighterMonday →</a><br>
+   <a class="card-link" href="https://www.fuzu.com/" target="_blank" rel="noopener">Fuzu →</a><br>
+   <a class="card-link" href="https://www.myjobmag.co.ke/" target="_blank" rel="noopener">MyJobMag →</a><br>
+   <a class="card-link" href="https://work.ke/" target="_blank" rel="noopener">Work Kenya →</a><br>
+   <a class="card-link" href="https://www.careerpointkenya.co.ke/" target="_blank" rel="noopener">Career Point Kenya →</a>
+  </article>
+
+  <article class="card job-card searchable">
+   <div class="icon">🌍</div>
+   <h3>International Jobs</h3>
+   <p>Explore global employment opportunities.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Jobs →</a><br>
+   <a class="card-link" href="https://ke.indeed.com/" target="_blank" rel="noopener">Indeed Kenya →</a><br>
+   <a class="card-link" href="https://wellfound.com/jobs" target="_blank" rel="noopener">Wellfound →</a><br>
+   <a class="card-link" href="https://www.glassdoor.com/Job/" target="_blank" rel="noopener">Glassdoor →</a>
+  </article>
+
+  <article class="card job-card searchable">
+   <div class="icon">🏠</div>
+   <h3>Remote Jobs</h3>
+   <p>Explore work-from-home opportunities.</p>
+   <a class="card-link" href="https://remoteok.com/" target="_blank" rel="noopener">Remote OK →</a><br>
+   <a class="card-link" href="https://weworkremotely.com/" target="_blank" rel="noopener">We Work Remotely →</a><br>
+   <a class="card-link" href="https://remote.co/remote-jobs/" target="_blank" rel="noopener">Remote.co →</a><br>
+   <a class="card-link" href="https://www.flexjobs.com/" target="_blank" rel="noopener">FlexJobs →</a>
+  </article>
+
+  <article class="card job-card searchable">
+   <div class="icon">🎓</div>
+   <h3>Internships & Attachments</h3>
+   <p>Find industrial attachments and graduate opportunities.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn Internships →</a><br>
+   <a class="card-link" href="https://www.fuzu.com/" target="_blank" rel="noopener">Fuzu Opportunities →</a><br>
+   <a class="card-link" href="https://www.myjobmag.co.ke/" target="_blank" rel="noopener">MyJobMag →</a>
+  </article>
+
+  <article class="card job-card searchable">
+   <div class="icon">💻</div>
+   <h3>Freelance Jobs</h3>
+   <p>Find clients and work on digital projects.</p>
+   <a class="card-link" href="https://www.upwork.com/" target="_blank" rel="noopener">Upwork →</a><br>
+   <a class="card-link" href="https://www.fiverr.com/" target="_blank" rel="noopener">Fiverr →</a><br>
+   <a class="card-link" href="https://www.freelancer.com/" target="_blank" rel="noopener">Freelancer →</a><br>
+   <a class="card-link" href="https://www.peopleperhour.com/" target="_blank" rel="noopener">PeoplePerHour →</a>
+  </article>
+
+  <article class="card job-card searchable">
+   <div class="icon">🏛️</div>
+   <h3>Government & Public Careers</h3>
+   <p>Check official Kenyan public service opportunities.</p>
+   <a class="card-link" href="https://www.publicservice.go.ke/" target="_blank" rel="noopener">Public Service Commission →</a><br>
+   <a class="card-link" href="https://www.mygov.go.ke/" target="_blank" rel="noopener">MyGov Kenya →</a><br>
+   <a class="card-link" href="https://www.iebc.or.ke/" target="_blank" rel="noopener">IEBC →</a>
+  </article>
+
+ </div>
+</section>
+
+<!-- SOFTWARE DEVELOPMENT -->
+
+<section class="section container" id="software">
+ <div class="section-title">
+  <h2>👨‍💻 SOFTWARE DEVELOPMENT & IT CAREERS</h2>
+  <p>Opportunities for technology professionals in Kenya and worldwide.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card searchable">
+   <div class="icon">💻</div>
+   <h3>Software Developer</h3>
+   <p>Build applications and computer software.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=software%20developer%20Kenya" target="_blank" rel="noopener">Find Software Developer Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">🌐</div>
+   <h3>Web Developer</h3>
+   <p>HTML, CSS, JavaScript and website development.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=web%20developer%20Kenya" target="_blank" rel="noopener">Find Web Developer Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">📱</div>
+   <h3>Mobile App Developer</h3>
+   <p>Android, iOS and mobile application development.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=mobile%20app%20developer" target="_blank" rel="noopener">Find App Developer Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">🐍</div>
+   <h3>Python Developer</h3>
+   <p>Programming, automation and backend development.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=Python%20developer" target="_blank" rel="noopener">Find Python Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">🔐</div>
+   <h3>Cybersecurity</h3>
+   <p>Security analysis and information protection.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=cybersecurity" target="_blank" rel="noopener">Find Cybersecurity Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">🖥️</div>
+   <h3>IT Support & Networking</h3>
+   <p>Technical support, computer systems and networking.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=IT%20support%20Kenya" target="_blank" rel="noopener">Find IT Support Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">⚙️</div>
+   <h3>Backend Developer</h3>
+   <p>Databases, APIs and server-side programming.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=backend%20developer" target="_blank" rel="noopener">Find Backend Jobs →</a>
+  </article>
+
+  <article class="card searchable">
+   <div class="icon">🎨</div>
+   <h3>Frontend Developer</h3>
+   <p>Build attractive and responsive user interfaces.</p>
+   <a class="card-link" href="https://www.linkedin.com/jobs/search/?keywords=frontend%20developer" target="_blank" rel="noopener">Find Frontend Jobs →</a>
+  </article>
+
+ </div>
+</section>
+
+<!-- ONLINE EARNING -->
+
+<section class="section container" id="online">
+ <div class="section-title">
+  <h2>💰 LEARN HOW TO EARN MONEY ONLINE</h2>
+  <p>Practical opportunities for beginners and professionals.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card earning searchable">
+   <div class="icon">✍️</div>
+   <h3>Content Writing</h3>
+   <p>Learn writing, editing and online content creation.</p>
+   <a href="https://www.upwork.com/" class="card-link" target="_blank" rel="noopener">Explore opportunities →</a>
+  </article>
+
+  <article class="card earning searchable">
+   <div class="icon">🎨</div>
+   <h3>Graphic Design</h3>
+   <p>Create posters, logos and social media designs.</p>
+   <a href="https://www.fiverr.com/" class="card-link" target="_blank" rel="noopener">Explore opportunities →</a>
+  </article>
+
+  <article class="card earning searchable">
+   <div class="icon">💻</div>
+   <h3>Website Development</h3>
+   <p>Build websites for individuals and businesses.</p>
+   <a href="https://www.upwork.com/" class="card-link" target="_blank" rel="noopener">Explore opportunities →</a>
+  </article>
+
+  <article class="card earning searchable">
+   <div class="icon">📢</div>
+   <h3>Digital Marketing</h3>
+   <p>Learn social media management and digital promotion.</p>
+   <a href="https://skillshop.withgoogle.com/" class="card-link" target="_blank" rel="noopener">Learn Google Skills →</a>
+  </article>
+
+  <article class="card earning searchable">
+   <div class="icon">📚</div>
+   <h3>Online Learning</h3>
+   <p>Build valuable skills through free learning resources.</p>
+   <a href="https://www.freecodecamp.org/" class="card-link" target="_blank" rel="noopener">FreeCodeCamp →</a>
+  </article>
+
+  <article class="card earning searchable">
+   <div class="icon">🌍</div>
+   <h3>Freelancing</h3>
+   <p>Find clients and provide services online.</p>
+   <a href="https://www.freelancer.com/" class="card-link" target="_blank" rel="noopener">Explore freelancing →</a>
+  </article>
+
+ </div>
+</section>
+
+<!-- LEARNING GUIDE -->
+
+<section class="section container" id="learn">
+ <div class="section-title">
+  <h2>📖 FARTHER BRO ONLINE EARNING ACADEMY</h2>
+  <p>Start learning, develop a skill and build your income opportunities.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card">
+   <h3>STEP 1: Choose a Skill</h3>
+   <p>Choose programming, graphic design, writing, marketing or another skill.</p>
+  </article>
+
+  <article class="card">
+   <h3>STEP 2: Learn for Free</h3>
+   <p>Use free courses, tutorials and practical exercises.</p>
+  </article>
+
+  <article class="card">
+   <h3>STEP 3: Build a Portfolio</h3>
+   <p>Create sample projects to demonstrate what you can do.</p>
+  </article>
+
+  <article class="card">
+   <h3>STEP 4: Find Clients</h3>
+   <p>Explore freelance platforms and contact legitimate businesses.</p>
+  </article>
+
+  <article class="card">
+   <h3>STEP 5: Deliver Quality Work</h3>
+   <p>Agree on the price, deadline and project requirements before starting.</p>
+  </article>
+
+  <article class="card">
+   <h3>STEP 6: Grow Your Business</h3>
+   <p>Build experience, collect genuine reviews and improve your services.</p>
+  </article>
+
+ </div>
+
+ <div class="card" style="margin-top:20px">
+  <h3>🎓 Free Digital Learning Resources</h3>
+  <a class="card-link" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp – Programming →</a><br>
+  <a class="card-link" href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools – Web Development →</a><br>
+  <a class="card-link" href="https://www.coursera.org/" target="_blank" rel="noopener">Coursera – Online Courses →</a><br>
+  <a class="card-link" href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">Google Skillshop →</a><br>
+  <a class="card-link" href="https://academy.hubspot.com/" target="_blank" rel="noopener">HubSpot Academy →</a>
+ </div>
+</section>
+
+<!-- JOB APPLICATION GUIDE -->
+
+<section class="section container" id="apply">
+ <div class="section-title">
+  <h2>📝 HOW TO APPLY FOR A JOB</h2>
+  <p>Prepare before submitting an application.</p>
+ </div>
+
+ <div class="card">
+  <ol class="steps">
+   <li>Find a genuine job advertisement.</li>
+   <li>Read the requirements carefully.</li>
+   <li>Prepare an updated CV and cover letter.</li>
+   <li>Use the employer's official application link.</li>
+   <li>Submit the requested documents.</li>
+   <li>Keep a record of your application.</li>
+   <li>Prepare for interviews and follow-ups.</li>
+  </ol>
+ </div>
+</section>
+
+<!-- SAFETY -->
+
+<section class="section container" id="safety">
+ <div class="safety">
+  <h2>🛡️ STAY SAFE ONLINE</h2>
+  <p><strong>Protect yourself from fake jobs and online scams.</strong></p>
+  <ul>
+   <li>Be careful with jobs demanding registration or interview fees.</li>
+   <li>Never share your passwords, PIN or OTP codes.</li>
+   <li>Verify employers and job advertisements.</li>
+   <li>Do not pay someone who guarantees you employment.</li>
+   <li>Understand platform fees before accepting freelance work.</li>
+   <li>Never trust guaranteed investment returns.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+ <div class="container">
+  <h2>📲 CONTACT FARTHER BRO</h2>
+
+  <h3>Have a question or business opportunity?</h3>
+
+  <p>
+   Contact FARTHER BRO for website enquiries,
+   digital services and platform assistance.
+  </p>
+
+  <a class="whatsapp"
+   href="https://wa.me/254757349364?text=Hello%20FARTHER%20BRO%2C%20I%20visited%20your%20jobs%20website."
+   target="_blank" rel="noopener">
+   CHAT ON WHATSAPP
+  </a>
+
+  <p>WhatsApp: 0757349364</p>
+
+  <a class="btn btn-white"
+   href="https://www.facebook.com/"
+   target="_blank" rel="noopener">
+   VISIT FACEBOOK
+  </a>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="container">
+  <h2>🇰🇪 FARTHER BRO JOBS</h2>
+
+  <p>Connecting Talent to Opportunities.</p>
+
+  <p>
+   Find Jobs • Learn Skills • Earn Online
+  </p>
+
+  <p>
+   Small beginnings lead to great achievements.
+  </p>
+
+  <p>
+   © <span id="year"></span> FARTHER BRO.
+   All rights reserved.
+  </p>
+
+  <p class="small">
+   FARTHER BRO is an independent job information
+   and digital learning platform. External job links
+   belong to their respective owners. We do not
+   guarantee employment or earnings. Always verify
+   opportunities with the original employer.
+  </p>
+ </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+function searchJobs() {
+ const input = document.getElementById("jobSearch");
+ const message = document.getElementById("searchMessage");
+ const query = input.value.trim().toLowerCase();
+
+ const cards = document.querySelectorAll(".searchable");
+ let found = 0;
+
+ cards.forEach(card => {
+  const matches = card.innerText.toLowerCase().includes(query);
+
+  card.classList.toggle("hidden", query !== "" && !matches);
+
+  if (matches) found++;
+ });
+
+ if (!query) {
+  message.textContent =
+   "Showing all opportunities.";
+ } else {
+  message.textContent =
+   found + " matching opportunity categories found.";
+ }
+
+ document.querySelectorAll(".section").forEach(section => {
+  const visible = section.querySelectorAll(
+   ".searchable:not(.hidden)"
+  );
+
+  const hasSearchCards = section.querySelector(".searchable");
+
+  if (hasSearchCards) {
+   section.classList.toggle(
+    "hidden",
+    visible.length === 0
+   );
+  }
+ });
+
+ if (query) {
+  document.getElementById("jobs").scrollIntoView({
+   behavior:"smooth"
+  });
+ }
+}
+
+document.getElementById("jobSearch")
+ .addEventListener("keydown", function(event) {
+  if (event.key === "Enter") searchJobs();
+ });
+
+document.getElementById("jobSearch")
+ .addEventListener("input", function() {
+  if (!this.value.trim()) searchJobs();
+ });
+</script>
+
+</body>
+</html>
+
   
   
     
