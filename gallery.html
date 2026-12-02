@@ -433,3 +433,179 @@ BACK TO HOME
 <a href="index.html">Back to Home</a>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARTHER BRO | Gallery</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #222;
+}
+
+header {
+    background: #071a35;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    color: #00c3ff;
+    margin-bottom: 10px;
+}
+
+nav {
+    background: #102b50;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+.intro {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.intro h2 {
+    color: #07346b;
+    margin-bottom: 10px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.content {
+    padding: 20px;
+}
+
+.content h3 {
+    color: #07346b;
+    margin-bottom: 10px;
+}
+
+.content p {
+    line-height: 1.6;
+    color: #555;
+}
+
+.testimonial {
+    background: #eef7ff;
+    padding: 12px;
+    margin-top: 12px;
+    border-left: 4px solid #00a6df;
+    font-style: italic;
+}
+
+footer {
+    background: #071a35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FARTHER BRO</h1>
+    <p>Official Photo Gallery & Testimonials</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="gallery.html">Gallery</a>
+</nav>
+
+<section class="intro">
+    <h2>FARTHER BRO GALLERY</h2>
+    <p>Pictures, memories and voices that tell a story.</p>
+</section>
+
+<section class="gallery">
+
+    <div class="card">
+        <img src="images/photo1.jpg" alt="Gallery photo 1">
+        <div class="content">
+            <h3>Testimonial 01</h3>
+            <p>Person's Name</p>
+            <div class="testimonial">
+                "Insert the genuine testimonial for this picture here."
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/photo2.jpg" alt="Gallery photo 2">
+        <div class="content">
+            <h3>Testimonial 02</h3>
+            <p>Person's Name</p>
+            <div class="testimonial">
+                "Insert another genuine testimonial here."
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="images/photo3.jpg" alt="Gallery photo 3">
+        <div class="content">
+            <h3>Testimonial 03</h3>
+            <p>Person's Name</p>
+            <div class="testimonial">
+                "Insert another genuine testimonial here."
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <h3>FARTHER BRO</h3>
+    <p>Small beginnings lead to great achievements.</p>
+    <p>© 2026 FARTHER BRO. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
+
