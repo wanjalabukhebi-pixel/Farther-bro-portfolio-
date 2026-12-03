@@ -298,3 +298,250 @@ gallery.innerHTML+=`
 </body>
 </html>
 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium CV Collection | FARTHER BRO</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#101522;font-family:Arial}
+header{text-align:center;color:white;padding:25px}
+header h1{color:gold;font-size:32px}
+.cv-card{max-width:850px;margin:30px auto 45px}
+.cv{--main:#123456;--gold:#d4af37;background:white;color:#222;border:6px double var(--gold);box-shadow:0 0 20px var(--gold);overflow:hidden}
+.top{background:var(--main);color:white;padding:25px;display:flex;align-items:center;gap:20px}
+.top img{width:125px;height:145px;object-fit:cover;border:4px solid var(--gold);border-radius:8px}
+.top h2{font-size:23px;margin:12px 0 5px}
+.ribbon{background:var(--gold);color:#111;padding:7px;font-size:11px;font-weight:bold}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px}
+section{margin-bottom:17px}
+h3{font-size:14px;color:var(--main);border-bottom:2px solid var(--gold);padding-bottom:6px}
+p,li{font-size:11px;line-height:1.8}
+ul{padding-left:18px}
+.footer{background:var(--main);color:white;text-align:center;padding:13px;font-size:11px}
+.download{display:block;margin:12px auto 35px;background:#ffd700;color:#111;border:0;padding:14px 25px;font-weight:bold;border-radius:7px;cursor:pointer}
+.download:disabled{opacity:.6}
+@media(max-width:550px){.top{flex-direction:column;text-align:center}.content{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FARTHER BRO</h1>
+<h2>PREMIUM PROFESSIONAL CV COLLECTION</h2>
+<p>10 NEW Kenyan Professional CV Samples</p>
+<p>Professional Design | Certificate Style | PDF Downloads</p>
+</header>
+
+<div id="gallery"></div>
+
+<script>
+const candidates=[
+{
+name:"Alex Muriuki Njuguna",job:"MEDICAL ADMINISTRATOR",color:"#153b50",gold:"#d6b45a",photo:20,
+phone:"+254 7XX XXX 120",email:"alex120@example.com",location:"Nairobi, Kenya",address:"Sample P.O. Box 1200, Nairobi",id:"SAMPLE-KE-00120",dob:"14 February 1997",gender:"Male",marital:"Single",
+objective:"Organized healthcare administration professional interested in patient records, healthcare coordination and efficient hospital operations.",
+education:"Bachelor of Health Administration",school:"Example University",year:"2021–2025",
+experience:"Hospital Administrator Assistant",company:"Example Medical Centre",period:"2024–2026",
+duties:"Maintained sample patient records, coordinated appointments, supported office operations and prepared administrative reports.",
+skills:["Medical Records Management","Communication","Office Administration","MS Office","Teamwork"],
+cert:"Healthcare Administration Certificate",achievement:"Created a demonstration digital filing system.",project:"Digital Patient Records Management",languages:"English, Kiswahili",hobbies:"Reading, Volunteering, Research",
+referee:"Dr. James Sample",refjob:"Hospital Administrator",refphone:"+254 7XX XXX 121"
+},
+{
+name:"Naomi Wambui Kariuki",job:"ARCHITECTURAL DESIGNER",color:"#49324d",gold:"#e5b7a5",photo:21,
+phone:"+254 7XX XXX 220",email:"naomi220@example.com",location:"Kiambu, Kenya",address:"Sample P.O. Box 2200, Kiambu",id:"SAMPLE-KE-00220",dob:"21 September 1998",gender:"Female",marital:"Single",
+objective:"Creative architectural designer interested in sustainable buildings, modern structures and innovative space planning.",
+education:"Bachelor of Architectural Studies",school:"Example University",year:"2021–2026",
+experience:"Architectural Design Assistant",company:"Sample Design Studio",period:"2024–2026",
+duties:"Prepared design concepts, assisted with technical drawings and organized project documentation.",
+skills:["AutoCAD","SketchUp","3D Modelling","Technical Drawing","Creativity"],
+cert:"Computer-Aided Design Certificate",achievement:"Produced residential design concepts.",project:"Modern Residential Building Design",languages:"English, Kiswahili, Kikuyu",hobbies:"Drawing, Photography, Design",
+referee:"Mary Sample",refjob:"Senior Architect",refphone:"+254 7XX XXX 221"
+},
+{
+name:"Victor Kiplagat Cheruiyot",job:"ELECTRICAL ENGINEER",color:"#1e3a5f",gold:"#f0b44d",photo:22,
+phone:"+254 7XX XXX 320",email:"victor320@example.com",location:"Eldoret, Kenya",address:"Sample P.O. Box 3200, Eldoret",id:"SAMPLE-KE-00320",dob:"7 July 1996",gender:"Male",marital:"Single",
+objective:"Dedicated engineering professional interested in electrical installations, power systems and equipment maintenance.",
+education:"Bachelor of Electrical Engineering",school:"Example Technical University",year:"2020–2025",
+experience:"Electrical Engineering Trainee",company:"Sample Power Solutions",period:"2024–2026",
+duties:"Assisted with equipment inspections, technical documentation and maintenance activities.",
+skills:["Electrical Systems","Circuit Analysis","AutoCAD","Troubleshooting","Safety"],
+cert:"Electrical Installation Certificate",achievement:"Participated in an electrical installation demonstration.",project:"Solar Energy System Design",languages:"English, Kiswahili, Kalenjin",hobbies:"Innovation, Reading, Football",
+referee:"Peter Sample",refjob:"Electrical Engineer",refphone:"+254 7XX XXX 321"
+},
+{
+name:"Cynthia Akinyi Oloo",job:"PUBLIC RELATIONS OFFICER",color:"#662d45",gold:"#e9b5c8",photo:23,
+phone:"+254 7XX XXX 420",email:"cynthia420@example.com",location:"Kisumu, Kenya",address:"Sample P.O. Box 4200, Kisumu",id:"SAMPLE-KE-00420",dob:"11 November 1999",gender:"Female",marital:"Single",
+objective:"Confident communications professional interested in public relations, organizational reputation and media engagement.",
+education:"Bachelor of Communication",school:"Example University",year:"2021–2025",
+experience:"Public Relations Assistant",company:"Sample Communications Agency",period:"2024–2026",
+duties:"Prepared communication materials, supported events and assisted with media correspondence.",
+skills:["Public Relations","Writing","Media Communication","Presentation","Teamwork"],
+cert:"Public Relations Certificate",achievement:"Coordinated sample public communication campaigns.",project:"Community Awareness Campaign",languages:"English, Kiswahili, Dholuo",hobbies:"Writing, Public Speaking, Travelling",
+referee:"Rose Sample",refjob:"Communications Manager",refphone:"+254 7XX XXX 421"
+},
+{
+name:"Dennis Mutiso Kamau",job:"DATA ANALYST",color:"#164e63",gold:"#67e8f9",photo:24,
+phone:"+254 7XX XXX 520",email:"dennis520@example.com",location:"Machakos, Kenya",address:"Sample P.O. Box 5200, Machakos",id:"SAMPLE-KE-00520",dob:"18 March 1998",gender:"Male",marital:"Single",
+objective:"Analytical professional interested in transforming information into meaningful insights for better decision-making.",
+education:"Bachelor of Statistics",school:"Example University",year:"2021–2025",
+experience:"Data Assistant",company:"Sample Analytics Ltd",period:"2024–2026",
+duties:"Collected sample data, cleaned spreadsheets and prepared reports for management.",
+skills:["Excel","SQL","Python","Power BI","Data Visualization"],
+cert:"Data Analytics Certificate",achievement:"Created sample data dashboards.",project:"Business Performance Dashboard",languages:"English, Kiswahili, Kikamba",hobbies:"Research, Mathematics, Technology",
+referee:"David Sample",refjob:"Senior Data Analyst",refphone:"+254 7XX XXX 521"
+},
+{
+name:"Sharon Chepkemoi Bett",job:"PROJECT MANAGER",color:"#3f4b27",gold:"#d4db83",photo:25,
+phone:"+254 7XX XXX 620",email:"sharon620@example.com",location:"Nakuru, Kenya",address:"Sample P.O. Box 6200, Nakuru",id:"SAMPLE-KE-00620",dob:"9 May 1997",gender:"Female",marital:"Married",
+objective:"Results-oriented professional interested in planning, resource management and successful project delivery.",
+education:"Bachelor of Project Planning",school:"Example University",year:"2021–2025",
+experience:"Project Coordination Assistant",company:"Sample Development Agency",period:"2024–2026",
+duties:"Assisted with scheduling, project documentation, resource allocation and progress reports.",
+skills:["Project Planning","Leadership","Risk Management","Communication","Microsoft Project"],
+cert:"Project Management Certificate",achievement:"Coordinated a demonstration community project.",project:"Community Development Project",languages:"English, Kiswahili, Kalenjin",hobbies:"Leadership, Reading, Volunteering",
+referee:"John Sample",refjob:"Project Director",refphone:"+254 7XX XXX 621"
+},
+{
+name:"Collins Omondi Onyango",job:"WEB DEVELOPER",color:"#242b54",gold:"#8db7ff",photo:26,
+phone:"+254 7XX XXX 720",email:"collins720@example.com",location:"Kisumu, Kenya",address:"Sample P.O. Box 7200, Kisumu",id:"SAMPLE-KE-00720",dob:"16 December 1998",gender:"Male",marital:"Single",
+objective:"Innovative web developer interested in creating responsive websites and useful digital solutions.",
+education:"Bachelor of Software Engineering",school:"Example University",year:"2021–2025",
+experience:"Web Development Assistant",company:"Sample Digital Solutions",period:"2024–2026",
+duties:"Developed demonstration websites, tested web pages and maintained website content.",
+skills:["HTML","CSS","JavaScript","PHP","MySQL","GitHub"],
+cert:"Full Stack Web Development Certificate",achievement:"Built several demonstration web applications.",project:"Online Business Management Website",languages:"English, Kiswahili, Dholuo",hobbies:"Coding, Technology, Reading",
+referee:"Mark Sample",refjob:"Senior Developer",refphone:"+254 7XX XXX 721"
+},
+{
+name:"Diana Atieno Were",job:"HOTEL MANAGEMENT PROFESSIONAL",color:"#713b24",gold:"#f4bd85",photo:27,
+phone:"+254 7XX XXX 820",email:"diana820@example.com",location:"Mombasa, Kenya",address:"Sample P.O. Box 8200, Mombasa",id:"SAMPLE-KE-00820",dob:"25 April 2000",gender:"Female",marital:"Single",
+objective:"Customer-focused hospitality professional interested in hotel operations, guest relations and service excellence.",
+education:"Diploma in Hospitality Management",school:"Example College",year:"2021–2024",
+experience:"Front Office Assistant",company:"Sample Hotel",period:"2024–2026",
+duties:"Assisted guests, coordinated bookings and supported front office activities.",
+skills:["Customer Service","Hotel Operations","Communication","Reservations","Teamwork"],
+cert:"Hospitality Management Certificate",achievement:"Supported customer service improvement activities.",project:"Guest Experience Improvement Plan",languages:"English, Kiswahili, Dholuo",hobbies:"Travelling, Cooking, Reading",
+referee:"Anne Sample",refjob:"Hotel Manager",refphone:"+254 7XX XXX 821"
+},
+{
+name:"Emmanuel Njoroge Githinji",job:"PROCUREMENT OFFICER",color:"#38452a",gold:"#d9c879",photo:28,
+phone:"+254 7XX XXX 920",email:"emmanuel920@example.com",location:"Nyeri, Kenya",address:"Sample P.O. Box 9200, Nyeri",id:"SAMPLE-KE-00920",dob:"2 February 1997",gender:"Male",marital:"Single",
+objective:"Organized procurement professional interested in supply chain operations, purchasing and inventory management.",
+education:"Bachelor of Procurement and Supply Chain Management",school:"Example University",year:"2020–2025",
+experience:"Procurement Assistant",company:"Sample Trading Company",period:"2024–2026",
+duties:"Assisted in preparing purchase orders, maintaining supplier records and monitoring stock.",
+skills:["Procurement","Inventory Management","Negotiation","Excel","Record Keeping"],
+cert:"Supply Chain Management Certificate",achievement:"Prepared a sample inventory tracking system.",project:"Inventory Management Project",languages:"English, Kiswahili, Kikuyu",hobbies:"Business, Reading, Research",
+referee:"Peter Sample",refjob:"Procurement Manager",refphone:"+254 7XX XXX 921"
+},
+{
+name:"Beatrice Nasimiyu Wekesa",job:"BANKING PROFESSIONAL",color:"#163b68",gold:"#e6c56b",photo:29,
+phone:"+254 7XX XXX 030",email:"beatrice030@example.com",location:"Bungoma, Kenya",address:"Sample P.O. Box 0300, Bungoma",id:"SAMPLE-KE-01030",dob:"19 August 1999",gender:"Female",marital:"Single",
+objective:"Responsible finance professional interested in banking operations, customer relations and financial services.",
+education:"Bachelor of Banking and Finance",school:"Example University",year:"2021–2025",
+experience:"Banking Operations Assistant",company:"Sample Financial Institution",period:"2024–2026",
+duties:"Assisted with customer enquiries, transaction documentation and account administration.",
+skills:["Banking Operations","Customer Service","Financial Records","Excel","Communication"],
+cert:"Banking Operations Certificate",achievement:"Completed financial services training projects.",project:"Digital Banking Awareness Campaign",languages:"English, Kiswahili, Luhya",hobbies:"Finance, Reading, Community Service",
+referee:"Grace Sample",refjob:"Banking Manager",refphone:"+254 7XX XXX 031"
+}
+];
+
+const gallery=document.getElementById("gallery");
+
+candidates.forEach((p,i)=>{
+const card=document.createElement("div");
+card.className="cv-card";
+card.innerHTML=`
+<div class="cv" id="cv${i}" style="--main:${p.color};--gold:${p.gold}">
+<div class="top">
+<img crossorigin="anonymous" src="https://i.pravatar.cc/300?img=${p.photo}" alt="Fictional portrait">
+<div>
+<span class="ribbon">PREMIUM CV SAMPLE ${i+1}</span>
+<h2>${p.name}</h2>
+<h3 style="color:white;border:0">${p.job}</h3>
+<p>${p.location}</p>
+</div>
+</div>
+<div class="content">
+<div>
+<section><h3>PERSONAL INFORMATION</h3>
+<p>Full name: ${p.name}</p>
+<p>Profession: ${p.job}</p>
+<p>Gender: ${p.gender}</p>
+<p>Date of birth: ${p.dob}</p>
+<p>Nationality: ${p.nationality||"Kenyan"}</p>
+<p>Marital status: ${p.marital}</p>
+<p>Location: ${p.location}</p>
+<p>Postal address: ${p.address}</p>
+<p>Telephone: ${p.phone}</p>
+<p>Email: ${p.email}</p>
+<p>ID: ${p.id}</p>
+</section>
+<section><h3>CAREER OBJECTIVE</h3><p>${p.objective}</p></section>
+<section><h3>PROFESSIONAL PROFILE</h3><p>${p.summary||p.objective}</p></section>
+<section><h3>EDUCATION BACKGROUND</h3>
+<p>${p.education}</p><p>${p.school}</p><p>${p.year}</p></section>
+<section><h3>WORK EXPERIENCE</h3>
+<p>${p.experience}</p><p>${p.company}</p><p>${p.period}</p>
+<p>${p.duties}</p></section>
+</div>
+<div>
+<section><h3>PROFESSIONAL SKILLS</h3>
+<ul>${p.skills.map(s=>`<li>${s}</li>`).join("")}</ul></section>
+<section><h3>CERTIFICATIONS</h3><p>${p.cert}</p></section>
+<section><h3>PROJECTS</h3><p>${p.project}</p></section>
+<section><h3>ACHIEVEMENTS</h3><p>${p.achievement}</p></section>
+<section><h3>LANGUAGES</h3><p>${p.languages}</p></section>
+<section><h3>HOBBIES & INTERESTS</h3><p>${p.hobbies}</p></section>
+<section><h3>REFEREES</h3>
+<p>${p.referee}</p><p>${p.refjob}</p><p>${p.refphone}</p>
+<p>Professional reference (fictional sample).</p></section>
+</div>
+</div>
+<div class="footer">FARTHER BRO | PROFESSIONAL CV DESIGN | SAMPLE ${i+1} OF 10</div>
+</div>
+<button class="download" onclick="downloadCV(${i})">DOWNLOAD CV ${i+1} AS PDF</button>
+`;
+gallery.appendChild(card);
+});
+
+function downloadCV(i){
+const btn=document.querySelectorAll(".download")[i];
+const cv=document.getElementById("cv"+i);
+if(typeof html2pdf==="undefined"){
+alert("Please connect to the internet and reload this page.");
+return;
+}
+btn.disabled=true;
+btn.textContent="Preparing PDF...";
+const options={
+margin:0.25,
+filename:"FARTHER-BRO-CV-"+(i+1)+".pdf",
+image:{type:"jpeg",quality:0.98},
+html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+jsPDF:{unit:"in",format:"a4",orientation:"portrait"},
+pagebreak:{mode:["css","legacy"]}
+};
+html2pdf().set(options).from(cv).save().then(()=>{
+btn.disabled=false;
+btn.textContent="DOWNLOAD CV "+(i+1)+" AS PDF";
+}).catch(()=>{
+btn.disabled=false;
+btn.textContent="DOWNLOAD CV "+(i+1)+" AS PDF";
+alert("PDF creation failed. Check your internet and try again.");
+});
+}
+</script>
+</body>
+</html>
+
+
