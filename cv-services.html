@@ -200,3 +200,101 @@ CONTACT FARTHER BRO
 
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Premium CV Samples | FARTHER BRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#101522;font-family:Arial}
+header{text-align:center;color:white;padding:25px}
+header h1{color:gold}
+.cv{--c:#123b70;--g:#d4af37;background:white;color:#222;
+max-width:850px;margin:30px auto;border:6px double var(--g);
+box-shadow:0 0 20px var(--g);border-radius:10px;overflow:hidden}
+.top{background:var(--c);color:white;padding:22px;display:flex;gap:20px;align-items:center}
+.top img{width:120px;height:140px;object-fit:cover;border:4px solid var(--g);border-radius:8px}
+.top h2{margin:12px 0 5px}
+.tag{background:var(--g);color:black;padding:7px;font-size:11px;font-weight:bold}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:25px}
+section{margin-bottom:18px}
+h3{color:var(--c);border-bottom:2px solid var(--g);padding-bottom:6px;font-size:14px}
+p,li{font-size:12px;line-height:1.8}
+ul{padding-left:18px}
+footer{background:var(--c);color:white;text-align:center;padding:13px;font-size:12px}
+@media(max-width:550px){.content{grid-template-columns:1fr}.top{flex-direction:column;text-align:center}}
+@media print{body{background:white}.cv{page-break-after:always;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>FARTHER BRO</h1>
+<h2>PREMIUM PROFESSIONAL CV COLLECTION</h2>
+<p>10 Kenyan CV Design Samples</p>
+</header>
+<div id="gallery"></div>
+<script>
+const data=[
+["Daniel Mwangi Kamau","Software Developer","#123b70","#d4af37",10,"Nairobi","daniel101","+254 7XX XXX 101","10000101","12 March 1999","Single","Computer Science","Example University","2022–2026","Junior Developer","Sample Tech Ltd","HTML, CSS, JavaScript, Python, MySQL","Web Development","Student Management System","English, Kiswahili"],
+["Grace Achieng Odhiambo","Accountant","#075b48","#e8c76a",11,"Kisumu","grace201","+254 7XX XXX 201","10000201","20 June 2000","Single","Commerce","Example University","2021–2025","Accounts Assistant","Sample Finance Ltd","Bookkeeping, Excel, Budgeting, Reporting","Accounting","Financial Records System","English, Kiswahili, Dholuo"],
+["Brian Kiptoo Rono","Network Engineer","#172554","#38bdf8",12,"Eldoret","brian301","+254 7XX XXX 301","10000301","15 January 1998","Single","Information Technology","Example College","2020–2023","IT Technician","Sample Networks","Networking, Linux, Cisco, Cybersecurity","Networking","Office Network Installation","English, Kiswahili"],
+["Faith Wanjiku Njeri","Graphic Designer","#581c87","#f0abfc",13,"Thika","faith401","+254 7XX XXX 401","10000401","8 August 2001","Single","Graphic Design","Example Institute","2022–2024","Design Assistant","Creative Studio","Photoshop, Illustrator, Canva, Branding","Graphic Design","Brand Identity Designs","English, Kiswahili"],
+["Kevin Otieno Ouma","Business Manager","#78350f","#fbbf24",14,"Nairobi","kevin501","+254 7XX XXX 501","10000501","3 April 1997","Married","Business Administration","Example University","2021–2025","Business Assistant","Sample Enterprises","Leadership, Marketing, Planning, Communication","Business Management","Business Growth Plan","English, Kiswahili"],
+["Mary Chebet Kiptoo","HR Officer","#9f1239","#fda4af",15,"Nakuru","mary601","+254 7XX XXX 601","10000601","17 September 1999","Single","Human Resource Management","Example University","2022–2026","HR Assistant","Sample Organization","Recruitment, Administration, Teamwork, Communication","HR Management","Employee Records Project","English, Kiswahili"],
+["Samuel Barasa Wekesa","Civil Engineer","#334155","#f97316",16,"Bungoma","samuel701","+254 7XX XXX 701","10000701","22 February 1998","Single","Civil Engineering","Example University","2021–2026","Engineering Trainee","Sample Construction","AutoCAD, Drawing, Planning, Teamwork","AutoCAD","Building Design Project","English, Kiswahili, Luhya"],
+["Esther Njeri Kamau","Teacher","#164e63","#67e8f9",17,"Nyeri","esther801","+254 7XX XXX 801","10000801","10 October 2000","Single","Bachelor of Education","Example University","2021–2025","Teaching Assistant","Sample Academy","Lesson Planning, ICT, Communication, Teaching","ICT Integration","Digital Learning Resources","English, Kiswahili"],
+["Peter Musau Mutua","Cybersecurity Analyst","#14532d","#86efac",18,"Machakos","peter901","+254 7XX XXX 901","10000901","5 May 1999","Single","Information Technology","Example University","2022–2026","Security Intern","Sample Security Ltd","Cybersecurity, Linux, Networking, Risk Assessment","Cybersecurity","Network Security Project","English, Kiswahili"],
+["Linda Atieno Auma","Digital Marketing Specialist","#312e81","#c4b5fd",19,"Mombasa","linda010","+254 7XX XXX 010","10001010","29 July 2001","Single","Digital Marketing","Example Institute","2022–2024","Marketing Assistant","Sample Media Agency","SEO, Social Media, Content, Analytics","Digital Marketing","Online Brand Campaign","English, Kiswahili, Dholuo"]
+];
+
+const gallery=document.getElementById("gallery");
+
+data.forEach((p,i)=>{
+gallery.innerHTML+=`
+<article class="cv" style="--c:${p[2]};--g:${p[3]}">
+<div class="top">
+<img src="https://i.pravatar.cc/300?img=${p[4]}" alt="Fictional portrait">
+<div><span class="tag">PREMIUM CV SAMPLE ${i+1}</span>
+<h2>${p[0]}</h2><h3 style="color:white;border:0">${p[1]}</h3>
+<p>${p[5]}, Kenya</p></div>
+</div>
+<div class="content">
+<div>
+<section><h3>PERSONAL INFORMATION</h3>
+<p>Full Name: ${p[0]}</p>
+<p>Profession: ${p[1]}</p>
+<p>Location: ${p[5]}, Kenya</p>
+<p>Email: ${p[6]}@example.com</p>
+<p>Telephone: ${p[7]}</p>
+<p>Sample ID: ${p[8]}</p>
+<p>Date of Birth: ${p[9]}</p>
+<p>Nationality: Kenyan</p>
+<p>Marital Status: ${p[10]}</p></section>
+<section><h3>CAREER OBJECTIVE</h3>
+<p>Motivated ${p[1]} professional seeking opportunities to apply technical knowledge, develop innovative solutions and contribute to organizational success.</p></section>
+<section><h3>EDUCATION</h3>
+<p>${p[11]}<br>${p[12]}<br>${p[13]}</p></section>
+<section><h3>WORK EXPERIENCE</h3>
+<p>${p[14]}<br>${p[15]}<br>2024–2026</p>
+<p>Responsibilities: Professional duties, teamwork, reporting and project development.</p></section>
+</div>
+<div>
+<section><h3>PROFESSIONAL SKILLS</h3><p>${p[16]}</p></section>
+<section><h3>CERTIFICATIONS</h3><p>${p[17]} Certificate<br>Sample Training Institute</p></section>
+<section><h3>PROJECTS</h3><p>${p[18]}</p></section>
+<section><h3>ACHIEVEMENTS</h3><p>Completed professional development and practical projects in the field.</p></section>
+<section><h3>LANGUAGES</h3><p>${p[19]}</p></section>
+<section><h3>HOBBIES & INTERESTS</h3><p>Research, innovation, reading and professional development.</p></section>
+<section><h3>REFEREES</h3><p>Professional Referee<br>${p[15]}<br>Contact: +254 7XX XXX XXX</p></section>
+</div>
+</div>
+<footer>FARTHER BRO | PROFESSIONAL CV DESIGN | SAMPLE ${i+1}/10</footer>
+</article>`;
+});
+</script>
+</body>
+</html>
+
