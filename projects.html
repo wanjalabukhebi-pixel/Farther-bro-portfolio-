@@ -1,792 +1,481 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page 4 | FARTHER BRO Projects</title>
+<meta name="description" content="Explore FARTHER BRO projects in web development, artificial intelligence, cybersecurity and digital technology.">
+<title>FARTHER BRO | Projects & Technology</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif;line-height:1.7;overflow-wrap:anywhere}
-header{text-align:center;background:#111;padding:28px 15px;border-bottom:5px solid #e52336}
-h1{color:#d6ad50}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;background:#10243b;padding:15px}
-nav a{color:white;text-decoration:none;font-weight:bold}
-main{width:min(900px,92%);margin:30px auto}
-.card{background:#10243b;border:1px solid #d6ad50;border-radius:14px;padding:22px;margin-bottom:20px}
-h2{color:#e6bd61}
-.tag{color:#35c878;font-weight:bold}
-.button{display:inline-block;background:#138d48;color:white;text-decoration:none;padding:11px 18px;border-radius:25px;margin:5px}
-footer{text-align:center;background:#111;padding:22px;border-top:4px solid #e52336}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eff8ff;
+ color:#24445f;
+ line-height:1.7;
+ overflow-wrap:anywhere
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(120deg,#d9f1ff,#fff1d6,#e6e3ff);
+ border-bottom:5px solid #16a6a1
+}
+header h1{color:#0755a5;font-size:clamp(30px,5vw,48px);margin:0}
+header p{margin:8px}
+nav{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+ padding:15px;background:#d9edff
+}
+nav a{
+ color:#0755a5;text-decoration:none;font-weight:bold;
+ padding:8px 12px;border-radius:20px
+}
+nav a:hover{background:#fff}
+main{width:min(1150px,94%);margin:30px auto}
+section{margin:35px 0}
+.section-title{text-align:center;color:#0755a5;font-size:clamp(25px,4vw,36px)}
+.intro{
+ text-align:center;max-width:800px;margin:0 auto 25px;
+ color:#526d83
+}
+.card{
+ background:white;border:1px solid #c8e2f5;
+ border-radius:18px;padding:24px;margin-bottom:20px;
+ box-shadow:0 8px 24px #24577a12
+}
+.card h2,.card h3{color:#0755a5}
+.project-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px
+}
+.project-card{
+ background:white;border:1px solid #c8e2f5;
+ border-radius:20px;padding:23px;
+ box-shadow:0 8px 25px #24577a12;
+ display:flex;flex-direction:column
+}
+.project-icon{font-size:52px;text-align:center}
+.project-card h3{text-align:center;color:#0755a5}
+.project-card p{color:#526d83}
+.project-card .button{margin-top:auto}
+.tag{
+ display:inline-block;background:#e0f6ec;color:#087b4a;
+ padding:5px 12px;border-radius:20px;font-weight:bold;
+ font-size:13px
+}
+.button{
+ display:inline-block;text-decoration:none;
+ background:linear-gradient(120deg,#0877c9,#13a99a);
+ color:white;padding:11px 19px;border-radius:25px;
+ font-weight:bold;margin:5px 3px
+}
+.button:hover{opacity:.85}
+.button.secondary{background:#e6a52d;color:#fff}
+.concept-grid,.cyber-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px
+}
+.mini-card{
+ background:#fff;border:1px solid #c8e2f5;
+ padding:20px;border-radius:15px;text-align:center
+}
+.mini-card .icon{font-size:35px}
+.cyber-section{
+ background:linear-gradient(135deg,#e3f5ff,#fff,#e6f7ef);
+ border-radius:25px;padding:35px 20px
+}
+.cyber-hero{
+ background:linear-gradient(120deg,#0877c9,#14a99a);
+ color:white;text-align:center;border-radius:20px;
+ padding:28px;margin:25px 0
+}
+.cyber-hero h3{font-size:27px}
+.cyber-grid .mini-card h3{color:#0755a5}
+.conversation{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;margin:25px 0
+}
+.talk-card{
+ background:white;padding:22px;border-radius:16px;
+ border-left:5px solid #0877c9
+}
+.talk-card h3{color:#0755a5;margin-top:0}
+.illustration{
+ background:#e1f1ff;border:2px solid #b6d9f8;
+ border-radius:20px;padding:10px;overflow:hidden
+}
+.illustration svg{display:block;width:100%;height:auto}
+.terminal{
+ background:#dceeff;color:#0755a5;
+ border:1px solid #a9d2f2;border-radius:18px;
+ padding:22px;margin:25px 0;overflow-x:auto
+}
+.terminal code{line-height:2}
+.computer-section{
+ background:linear-gradient(135deg,#d9f1ff,#e7e3ff,#fff1d6);
+ border-radius:22px;padding:35px 15px;text-align:center
+}
+.computer{max-width:650px;margin:25px auto}
+.monitor{
+ background:#7896ae;padding:12px;border:7px solid #9bb5c9;
+ border-radius:18px
+}
+.screen{
+ min-height:280px;background:linear-gradient(135deg,#0755a5,#13a99a);
+ border-radius:10px;padding:25px 12px;
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;color:white
+}
+.screen h2{color:#fff}
+.screen .big-icon{font-size:80px}
+.stand{width:75px;height:60px;background:#9bb5c9;margin:auto}
+.base{width:190px;height:15px;background:#7896ae;border-radius:50%;margin:auto}
+.keyboard{
+ margin:22px auto 0;max-width:480px;padding:14px;
+ background:#9bb5c9;border-radius:12px;
+ display:grid;grid-template-columns:repeat(10,1fr);gap:5px
+}
+.keyboard span{background:#e8f3fb;height:17px;border-radius:3px}
+.keyboard span.space{grid-column:span 4}
+.computer-info{max-width:700px;margin:30px auto}
+.tech-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tech-tags span{
+ background:white;color:#0755a5;border:1px solid #9bcbed;
+ padding:9px 14px;border-radius:25px
+}
+footer{
+ text-align:center;background:#d9edff;color:#0755a5;
+ padding:25px;border-top:5px solid #16a6a1;margin-top:35px
+}
+@media(max-width:800px){
+ .project-grid,.cyber-grid,.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+ .project-grid,.cyber-grid,.concept-grid,.conversation{grid-template-columns:1fr}
+ .card,.project-card{padding:18px}
+ .screen{min-height:240px}
+ .keyboard{gap:3px;padding:9px}
+ .keyboard span{height:13px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>FARTHER BRO PROJECTS</h1>
-<p>Building Ideas Into Digital Solutions 🇰🇪</p>
-<p>PAGE 4</p>
+ <h1>FARTHER BRO PROJECTS</h1>
+ <p>Building Ideas Into Digital Solutions 🇰🇪</p>
+ <p>SOFTWARE DEVELOPMENT | AI | CYBERSECURITY | TECHNOLOGY</p>
 </header>
 
 <nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="life-history.html">Life History</a>
-<a href="services.html">Services</a>
-<a href="projects.html">Projects</a>
+ <a href="index.html">Home</a>
+ <a href="about.html">About</a>
+ <a href="life-history.html">Life History</a>
+ <a href="services.html">Services</a>
+ <a href="projects.html">Projects</a>
 </nav>
 
 <main>
 
-<div class="card">
-<h2>Welcome to My Projects</h2>
-<p>This page presents my learning journey, practical work and technology ideas as an aspiring software developer.</p>
-</div>
+<section>
+ <h2 class="section-title">Welcome to My Projects</h2>
+ <p class="intro">
+ Explore digital projects developed and presented under the FARTHER BRO
+ technology brand. My work focuses on website development, artificial
+ intelligence, software development and digital innovation.
+ </p>
+</section>
 
-<div class="card">
-<p class="tag">PROJECT 01</p>
-<h2>FARTHER BRO Portfolio Website</h2>
-<p>A personal website developed to introduce my identity, education, skills and technology journey.</p>
-<p><strong>Technologies:</strong> HTML, CSS and JavaScript.</p>
-<a class="button" href="index.html">Visit Website</a>
-</div>
+<!-- REAL PROJECTS -->
+<section id="all-projects">
+ <h2 class="section-title">🚀 OUR PROJECTS</h2>
+ <p class="intro">
+ Three projects representing the FARTHER BRO technology journey.
+ </p>
 
-<div class="card">
-<p class="tag">PROJECT 02</p>
-<h2>Calculator Application</h2>
-<p>A learning project designed to perform basic mathematical operations using programming.</p>
-<p><strong>Learning:</strong> Programming logic and user interaction.</p>
-</div>
+ <div class="project-grid">
 
-<div class="card">
-<p class="tag">PROJECT 03</p>
-<h2>Student Management System</h2>
-<p>A proposed project for managing student information and organizing academic records.</p>
-<p><strong>Learning:</strong> Data management and software development.</p>
-</div>
+  <article class="project-card">
+   <div class="project-icon">🌐</div>
+   <span class="tag">PROJECT 01</span>
+   <h3>FARTHER BRO Official Website</h3>
+   <p>
+    The official digital platform for FARTHER BRO. It presents the brand,
+    technology services, projects, professional profile and contact
+    information.
+   </p>
+   <p><strong>Technologies:</strong> HTML, CSS and JavaScript.</p>
+   <a class="button" href="https://wanjalabukhebi-pixel.github.io/Farther-bro-portfolio/" target="_blank" rel="noopener">Visit Website</a>
+  </article>
 
-<div class="card">
-<p class="tag">PROJECT 04</p>
-<h2>Expense Tracker</h2>
-<p>A proposed application for recording expenses and monitoring personal spending.</p>
-<p><strong>Learning:</strong> Data processing and application design.</p>
-</div>
+  <article class="project-card">
+   <div class="project-icon">🚜</div>
+   <span class="tag">PROJECT 02</span>
+   <h3>JDA BANTON KE</h3>
+   <p>
+    A professional website project created for an agricultural engineering
+    profile, highlighting agricultural technology, machinery, drone
+    technology and smart farming.
+   </p>
+   <p><strong>Focus:</strong> Agricultural Engineering and Digital Presentation.</p>
+   <a class="button" href="https://wanjalabukhebi-pixel.github.io/Jda-bantonKE/" target="_blank" rel="noopener">Visit JDA Website</a>
+  </article>
 
-<div class="card">
-<p class="tag">PROJECT 05</p>
-<h2>Mobile Application Development</h2>
-<p>Exploring how to create useful mobile applications and digital tools.</p>
-<p><strong>Learning:</strong> MIT App Inventor and mobile development.</p>
-</div>
+  <article class="project-card">
+   <div class="project-icon">🤖</div>
+   <span class="tag">PROJECT 03</span>
+   <h3>FARTHER BRO AI</h3>
+   <p>
+    An artificial intelligence project under the FARTHER BRO brand,
+    exploring intelligent digital assistance, automation and AI-powered
+    technology experiences.
+   </p>
+   <p><strong>Focus:</strong> Artificial Intelligence and Digital Innovation.</p>
+   <span class="tag">FARTHER BRO AI PROJECT</span>
+  </article>
 
-<div class="card">
-<h2>My Development Goals</h2>
-<ul>
-<li>Build useful software solutions.</li>
-<li>Improve my programming skills.</li>
-<li>Develop professional websites.</li>
-<li>Explore mobile applications.</li>
-<li>Learn cybersecurity and networking.</li>
-</ul>
-</div>
+ </div>
+</section>
 
-<div class="card">
-<h2>Work With FARTHER BRO</h2>
-<p>For collaboration and technology discussions:</p>
-<a class="button" href="https://wa.me/254757349364">Contact on WhatsApp</a>
-</div>
+<!-- PROJECT IDEAS -->
+<section>
+ <h2 class="section-title">💡 FUTURE DEVELOPMENT CONCEPTS</h2>
+ <p class="intro">
+ These are development ideas and learning concepts, not additional
+ completed projects.
+ </p>
 
-<div class="card">
-<a class="button" href="index.html">Back to Home</a>
-</div>
+ <div class="concept-grid">
+  <div class="mini-card">
+   <div class="icon">🧮</div>
+   <h3>Calculator Application</h3>
+   <p>A planned application for mathematical operations and programming practice.</p>
+  </div>
+  <div class="mini-card">
+   <div class="icon">🎓</div>
+   <h3>Student Management System</h3>
+   <p>A concept for organizing student records and academic information.</p>
+  </div>
+  <div class="mini-card">
+   <div class="icon">💰</div>
+   <h3>Expense Tracker</h3>
+   <p>A proposed tool for recording expenses and monitoring spending.</p>
+  </div>
+  <div class="mini-card">
+   <div class="icon">📱</div>
+   <h3>Mobile Applications</h3>
+   <p>Exploring useful mobile applications and digital tools.</p>
+  </div>
+ </div>
+</section>
+
+<!-- CYBERSECURITY -->
+<section class="cyber-section" id="cybersecurity">
+ <h2 class="section-title">🛡️ FARTHER BRO CYBERSECURITY</h2>
+ <p class="intro">
+ Digital security, secure technology architecture, network protection
+ and cybersecurity innovation.
+ </p>
+
+ <div class="cyber-hero">
+  <div style="font-size:60px">🛡️ 🔐 💻</div>
+  <h3>SECURING THE DIGITAL WORLD</h3>
+  <p>
+   Exploring cybersecurity principles, secure systems, digital protection
+   and responsible technology development.
+  </p>
+ </div>
+
+ <!-- TWO PEOPLE AND LARGE COMPUTER ILLUSTRATION -->
+ <div class="illustration">
+  <svg viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg"
+   role="img" aria-label="Two people discussing cybersecurity beside a large computer. One wears a FARTHER BRO lab coat.">
+   <defs>
+    <linearGradient id="fbScreen" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0" stop-color="#063568"/>
+     <stop offset="1" stop-color="#078ed1"/>
+    </linearGradient>
+   </defs>
+   <rect width="1000" height="650" rx="20" fill="#e5f3ff"/>
+   <circle cx="500" cy="95" r="65" fill="#c7e7ff"/>
+   <path d="M500 35 L550 55 L545 110 Q535 145 500 160 Q465 145 455 110 L450 55Z" fill="#0877c9" stroke="white" stroke-width="5"/>
+   <path d="M480 94 L495 110 L525 76" fill="none" stroke="white" stroke-width="9" stroke-linecap="round"/>
+
+   <!-- Person one -->
+   <circle cx="175" cy="230" r="53" fill="#75452f"/>
+   <path d="M123 220 Q120 160 180 164 Q235 164 228 220 Q215 186 175 191 Q145 190 123 220" fill="#52627a"/>
+   <circle cx="157" cy="230" r="5" fill="#172b3e"/>
+   <circle cx="195" cy="230" r="5" fill="#172b3e"/>
+   <path d="M165 251 Q177 261 190 250" fill="none" stroke="#492719" stroke-width="4"/>
+   <path d="M80 440 Q85 305 175 295 Q270 300 285 440Z" fill="#0877c9"/>
+   <path d="M145 300 L175 365 L205 300 L225 440 L125 440Z" fill="white"/>
+   <path d="M175 365 L160 440 L190 440Z" fill="#d4e8f8"/>
+
+   <!-- Person two -->
+   <circle cx="790" cy="235" r="53" fill="#8a563b"/>
+   <path d="M738 220 Q745 164 795 175 Q845 174 842 225 Q810 188 785 193 Q760 195 738 220" fill="#52627a"/>
+   <circle cx="772" cy="235" r="5" fill="#172b3e"/>
+   <circle cx="810" cy="235" r="5" fill="#172b3e"/>
+   <path d="M778 254 Q792 264 805 253" fill="none" stroke="#512e20" stroke-width="4"/>
+   <path d="M680 440 Q685 305 790 295 Q895 305 915 440Z" fill="white" stroke="#9db8cf" stroke-width="4"/>
+   <path d="M750 300 L790 365 L770 440 L720 325Z" fill="#e6f1fa"/>
+   <path d="M830 300 L790 365 L815 440 L865 325Z" fill="#dcebf8"/>
+   <rect x="805" y="335" width="95" height="35" rx="6" fill="#0755a5"/>
+   <text x="852" y="357" text-anchor="middle" font-size="14" font-weight="bold" fill="white">FARTHER BRO</text>
+   <rect x="704" y="360" width="55" height="65" rx="5" fill="#f1f7fc" stroke="#b2cde3" stroke-width="2"/>
+
+   <!-- Computer -->
+   <rect x="335" y="225" width="340" height="210" rx="15" fill="#526d87" stroke="#0755a5" stroke-width="8"/>
+   <rect x="349" y="240" width="312" height="180" rx="6" fill="url(#fbScreen)"/>
+   <text x="505" y="270" text-anchor="middle" font-size="19" font-weight="bold" fill="white">CYBER SECURITY</text>
+   <path d="M500 285 L540 300 L535 335 Q530 357 500 370 Q470 357 465 335 L460 300Z" fill="white"/>
+   <path d="M480 324 L495 338 L522 310" fill="none" stroke="#0877c9" stroke-width="6"/>
+   <text x="505" y="400" text-anchor="middle" font-size="12" fill="white">SYSTEM PROTECTION</text>
+   <path d="M465 435 L545 435 L555 475 L455 475Z" fill="#7896ae"/>
+   <rect x="410" y="475" width="190" height="14" rx="7" fill="#526d87"/>
+   <rect x="385" y="500" width="245" height="28" rx="7" fill="#385c7b"/>
+   <path d="M405 510 H610 M405 518 H610" stroke="#c2e4f9" stroke-width="3" stroke-dasharray="12 7"/>
+   <rect x="285" y="535" width="430" height="15" rx="7" fill="#0755a5"/>
+
+   <!-- Speech bubbles -->
+   <rect x="35" y="25" width="300" height="100" rx="18" fill="white" stroke="#0877c9" stroke-width="4"/>
+   <text x="185" y="65" text-anchor="middle" font-size="19" font-weight="bold" fill="#0755a5">Have you heard about</text>
+   <text x="185" y="91" text-anchor="middle" font-size="20" font-weight="bold" fill="#0755a5">FARTHER BRO?</text>
+   <rect x="665" y="25" width="300" height="100" rx="18" fill="white" stroke="#0877c9" stroke-width="4"/>
+   <text x="815" y="65" text-anchor="middle" font-size="18" font-weight="bold" fill="#0755a5">Yes! Technology and</text>
+   <text x="815" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#0755a5">cybersecurity innovation!</text>
+   <text x="500" y="610" text-anchor="middle" font-size="23" font-weight="bold" fill="#0755a5">FARTHER BRO | DIGITAL SECURITY</text>
+  </svg>
+ </div>
+
+ <h2 class="section-title">💬 THE FARTHER BRO CONVERSATION</h2>
+ <div class="conversation">
+  <div class="talk-card">
+   <h3>👨 Person 1</h3>
+   "Have you heard about FARTHER BRO? I've seen the work they do in software development and cybersecurity."
+  </div>
+  <div class="talk-card">
+   <h3>👨 Person 2</h3>
+   "Yes! They are exploring technology and digital security solutions."
+  </div>
+  <div class="talk-card">
+   <h3>👨 Person 1</h3>
+   "Their areas of interest include network protection, data security and website security."
+  </div>
+  <div class="talk-card">
+   <h3>👨 Person 2</h3>
+   "Technology needs security. Protecting digital systems is essential!"
+  </div>
+ </div>
+
+ <h2 class="section-title">CYBERSECURITY DOMAINS</h2>
+ <div class="cyber-grid">
+  <div class="mini-card"><div class="icon">🛡️</div><h3>Network Security</h3><p>Network protection, access control and infrastructure security.</p></div>
+  <div class="mini-card"><div class="icon">🔐</div><h3>Data Protection</h3><p>Confidentiality, encryption principles and secure storage.</p></div>
+  <div class="mini-card"><div class="icon">🌐</div><h3>Web Security</h3><p>Secure websites, authentication and application security.</p></div>
+  <div class="mini-card"><div class="icon">🔎</div><h3>Vulnerability Assessment</h3><p>Identifying security weaknesses and evaluating technical risks.</p></div>
+  <div class="mini-card"><div class="icon">💻</div><h3>Penetration Testing</h3><p>Authorized security testing to assess system resilience.</p></div>
+  <div class="mini-card"><div class="icon">⚙️</div><h3>Secure Development</h3><p>Secure coding and security-focused software architecture.</p></div>
+  <div class="mini-card"><div class="icon">📡</div><h3>Threat Intelligence</h3><p>Cyber threat analysis and security monitoring strategies.</p></div>
+  <div class="mini-card"><div class="icon">🔑</div><h3>Identity & Access</h3><p>Authentication, authorization and access management.</p></div>
+  <div class="mini-card"><div class="icon">🏢</div><h3>Security Consulting</h3><p>Security strategy, risk management and infrastructure assessment.</p></div>
+ </div>
+
+ <div class="terminal">
+  <h3>💻 CYBERSECURITY TECHNICAL ENVIRONMENT</h3>
+  <code>
+   &gt; FARTHER BRO | CYBERSECURITY<br>
+   &gt; Domain: Network Security<br>
+   &gt; Domain: Web Application Security<br>
+   &gt; Domain: Information Security<br>
+   &gt; Domain: Vulnerability Management<br>
+   &gt; Domain: Secure Software Engineering<br>
+   &gt; Focus: Digital Risk Management<br>
+   &gt; Focus: Security Architecture<br>
+   &gt; Status: Continuous Security Improvement
+  </code>
+ </div>
+</section>
+
+<!-- LARGE COMPUTER -->
+<section class="computer-section">
+ <h2 class="section-title">💻 MY DIGITAL TECHNOLOGY WORLD</h2>
+ <div class="computer">
+  <div class="monitor">
+   <div class="screen">
+    <div class="big-icon">💻</div>
+    <h2>FARTHER BRO TECHNOLOGY</h2>
+    <p>SOFTWARE DEVELOPMENT</p>
+    <p>CYBERSECURITY | ARTIFICIAL INTELLIGENCE</p>
+    <p>Building Digital Solutions</p>
+    <p><strong>SYSTEM STATUS: ONLINE ●</strong></p>
+   </div>
+  </div>
+  <div class="stand"></div>
+  <div class="base"></div>
+  <div class="keyboard">
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span><span></span>
+   <span></span><span></span><span class="space"></span><span></span>
+  </div>
+ </div>
+
+ <div class="computer-info">
+  <h2>WELCOME TO MY DIGITAL WORLD</h2>
+  <p>
+   Discover technology, software engineering, cybersecurity,
+   artificial intelligence and innovative digital systems
+   developed under the FARTHER BRO brand.
+  </p>
+  <div class="tech-tags">
+   <span>💻 Software</span>
+   <span>🔐 Cybersecurity</span>
+   <span>🌐 Web Design</span>
+   <span>🤖 Artificial Intelligence</span>
+   <span>⚙️ IT Solutions</span>
+  </div>
+ </div>
+</section>
+
+<!-- DEVELOPMENT GOALS -->
+<section class="card">
+ <h2>My Development Goals</h2>
+ <ul>
+  <li>Build useful software solutions.</li>
+  <li>Develop professional websites for clients.</li>
+  <li>Explore artificial intelligence and automation.</li>
+  <li>Improve programming and software engineering skills.</li>
+  <li>Explore mobile application development.</li>
+  <li>Continue learning cybersecurity and networking.</li>
+ </ul>
+</section>
+
+<section class="card" style="text-align:center">
+ <h2>Work With FARTHER BRO</h2>
+ <p>For website development, software projects and technology collaboration:</p>
+ <a class="button" href="https://wa.me/254757349364" target="_blank" rel="noopener">Contact on WhatsApp</a>
+ <a class="button secondary" href="mailto:Wanjalabukhebi@gmail.com">Send Email</a>
+ <p><strong>Email:</strong> Wanjalabukhebi@gmail.com</p>
+ </section>
 
 </main>
 
 <footer>
-<p>© 2026 FARTHER BRO. All Rights Reserved.</p>
-<p>Small beginnings lead to great achievements.</p>
+ <p>© 2026 FARTHER BRO. All Rights Reserved.</p>
+ <p>Small beginnings lead to great achievements.</p>
+ <p>SOFTWARE DEVELOPMENT | AI | CYBERSECURITY | TECHNOLOGY</p>
 </footer>
 
-<!-- ================= FARTHER BRO CYBERSECURITY EXPERIENCE ================= -->
+</body>
+</html>
 
-<section id="cybersecurity" class="fb-cyber">
 
-<style>
-.fb-cyber {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#eaf5ff,#ffffff,#dcecff);
-  color: #12345a;
-  padding: 55px 18px;
-  overflow: hidden;
-}
-.fb-cyber * { box-sizing: border-box; }
 
-.fb-cyber .cyber-wrap {
-  max-width: 1150px;
-  margin: auto;
-}
-
-.fb-cyber .cyber-heading {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.fb-cyber .cyber-heading h2 {
-  font-size: clamp(30px,5vw,48px);
-  color: #0755a5;
-  margin-bottom: 12px;
-}
-
-.fb-cyber .cyber-heading p {
-  max-width: 750px;
-  margin: auto;
-  line-height: 1.8;
-  color: #45627e;
-}
-
-.fb-cyber .cyber-hero {
-  background: linear-gradient(135deg,#063b75,#0877c9);
-  color: white;
-  border-radius: 25px;
-  padding: 30px 20px;
-  text-align: center;
-  margin-bottom: 35px;
-  box-shadow: 0 15px 35px #0755a533;
-}
-
-.fb-cyber .cyber-hero h3 {
-  font-size: 27px;
-  margin: 8px;
-}
-
-.fb-cyber .cyber-hero p {
-  line-height: 1.8;
-  max-width: 750px;
-  margin: auto;
-}
-
-.fb-cyber .cyber-illustration {
-  background: linear-gradient(160deg,#d9edff,#ffffff);
-  border: 2px solid #b6d9f8;
-  border-radius: 25px;
-  padding: 12px;
-  margin: 25px 0;
-  overflow: hidden;
-}
-
-.fb-cyber .cyber-illustration svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.fb-cyber .conversation {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 20px;
-  margin: 30px 0;
-}
-
-.fb-cyber .talk-card {
-  background: white;
-  padding: 23px;
-  border-radius: 18px;
-  border-left: 5px solid #0877c9;
-  box-shadow: 0 8px 24px #12345a12;
-  line-height: 1.8;
-}
-
-.fb-cyber .talk-card h4 {
-  color: #0765b5;
-  margin-top: 0;
-}
-
-.fb-cyber .cyber-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 17px;
-  margin: 30px 0;
-}
-
-.fb-cyber .cyber-card {
-  background: white;
-  border: 1px solid #d4e6f7;
-  padding: 23px 17px;
-  border-radius: 17px;
-  text-align: center;
-  box-shadow: 0 8px 20px #12345a0d;
-  transition: .3s;
-}
-
-.fb-cyber .cyber-card:hover {
-  transform: translateY(-6px);
-  border-color: #1684dc;
-}
-
-.fb-cyber .cyber-icon {
-  font-size: 43px;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.fb-cyber .cyber-card h4 {
-  color: #0755a5;
-  margin: 8px 0;
-}
-
-.fb-cyber .cyber-card p {
-  font-size: 14px;
-  line-height: 1.7;
-  color: #526a80;
-}
-
-.fb-cyber .cyber-terminal {
-  background: #103d65;
-  color: #c9efff;
-  padding: 25px;
-  border-radius: 18px;
-  margin: 30px 0;
-  overflow-x: auto;
-  box-shadow: 0 10px 25px #12345a20;
-}
-
-.fb-cyber .cyber-terminal h3 {
-  color: white;
-}
-
-.fb-cyber .cyber-terminal code {
-  line-height: 2;
-  font-family: monospace;
-}
-
-.fb-cyber .cyber-footer {
-  background: linear-gradient(135deg,#0755a5,#0796d8);
-  color: white;
-  text-align: center;
-  padding: 32px 18px;
-  border-radius: 20px;
-  margin-top: 35px;
-}
-
-.fb-cyber .cyber-footer h3 {
-  font-size: 27px;
-}
-
-@media(max-width:700px) {
-  .fb-cyber .conversation {
-    grid-template-columns: 1fr;
-  }
-  .fb-cyber .cyber-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-}
-@media(max-width:420px) {
-  .fb-cyber .cyber-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-
-<div class="cyber-wrap">
-
-  <header class="cyber-heading">
-    <h2>🛡️ FARTHER BRO CYBERSECURITY</h2>
-    <p>
-      Advanced digital security, secure technology architecture,
-      network protection and cybersecurity innovation.
-      Protecting digital environments through technology and expertise.
-    </p>
-  </header>
-
-  <div class="cyber-hero">
-    <div style="font-size:65px">🛡️ 🔐 💻</div>
-    <h3>SECURING THE DIGITAL WORLD</h3>
-    <p>
-      FARTHER BRO focuses on cybersecurity solutions,
-      digital protection, secure systems and technology development.
-    </p>
-  </div>
-
-  <!-- LARGE COMPUTER AND TWO PEOPLE DRAWN IN SVG -->
-  <div class="cyber-illustration">
-
-  <svg viewBox="0 0 1000 650"
-       xmlns="http://www.w3.org/2000/svg"
-       role="img" aria-label="Two illustrated people discussing cybersecurity beside a large computer workstation. One person wears a FARTHER BRO laboratory coat.">
-
-    <defs>
-      <linearGradient id="fbScreen" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#063568"/>
-        <stop offset="1" stop-color="#078ed1"/>
-      </linearGradient>
-    </defs>
-
-    <!-- BACKGROUND -->
-    <rect width="1000" height="650" rx="20" fill="#e5f3ff"/>
-
-    <!-- DIGITAL SECURITY SYMBOLS -->
-    <circle cx="500" cy="95" r="65" fill="#c7e7ff"/>
-    <path d="M500 35 L550 55 L545 110 Q535 145 500 160 Q465 145 455 110 L450 55 Z"
-          fill="#0877c9" stroke="#ffffff" stroke-width="5"/>
-    <path d="M480 94 L495 110 L525 76"
-          fill="none" stroke="white" stroke-width="9"
-          stroke-linecap="round"/>
-
-    <!-- PERSON ONE: MENTORED PERSON -->
-    <circle cx="175" cy="230" r="53" fill="#75452f"/>
-    <path d="M123 220 Q120 160 180 164 Q235 164 228 220
-             Q215 186 175 191 Q145 190 123 220"
-          fill="#202b38"/>
-    <circle cx="157" cy="230" r="5" fill="#172b3e"/>
-    <circle cx="195" cy="230" r="5" fill="#172b3e"/>
-    <path d="M165 251 Q177 261 190 250"
-          fill="none" stroke="#492719" stroke-width="4"/>
-
-    <!-- BODY -->
-    <path d="M80 440 Q85 305 175 295 Q270 300 285 440 Z"
-          fill="#0877c9"/>
-    <path d="M145 300 L175 365 L205 300 L225 440 L125 440 Z"
-          fill="#ffffff"/>
-    <path d="M175 365 L160 440 L190 440 Z" fill="#d4e8f8"/>
-
-    <!-- PERSON ONE ARM -->
-    <path d="M255 335 Q305 330 320 390"
-          fill="none" stroke="#75452f" stroke-width="22"
-          stroke-linecap="round"/>
-
-    <!-- PERSON TWO: FARTHER BRO LAB COAT -->
-    <circle cx="790" cy="235" r="53" fill="#8a563b"/>
-    <path d="M738 220 Q745 164 795 175 Q845 174 842 225
-             Q810 188 785 193 Q760 195 738 220"
-          fill="#22252c"/>
-    <circle cx="772" cy="235" r="5" fill="#172b3e"/>
-    <circle cx="810" cy="235" r="5" fill="#172b3e"/>
-    <path d="M778 254 Q792 264 805 253"
-          fill="none" stroke="#512e20" stroke-width="4"/>
-
-    <!-- LAB COAT BODY -->
-    <path d="M680 440 Q685 305 790 295 Q895 305 915 440 Z"
-          fill="#ffffff" stroke="#9db8cf" stroke-width="4"/>
-
-    <!-- COAT COLLARS -->
-    <path d="M750 300 L790 365 L770 440 L720 325 Z"
-          fill="#e6f1fa"/>
-    <path d="M830 300 L790 365 L815 440 L865 325 Z"
-          fill="#dcebf8"/>
-
-    <!-- FARTHER BRO COAT LABEL -->
-    <rect x="805" y="335" width="95" height="35" rx="6"
-          fill="#0755a5"/>
-    <text x="852" y="357" text-anchor="middle"
-          font-size="14" font-weight="bold" fill="white">
-      FARTHER BRO
-    </text>
-
-    <!-- COAT POCKET -->
-    <rect x="704" y="360" width="55" height="65" rx="5"
-          fill="#f1f7fc" stroke="#b2cde3" stroke-width="2"/>
-
-    <!-- COMPUTER SCREEN -->
-    <rect x="335" y="225" width="340" height="210" rx="15"
-          fill="#142e48" stroke="#0755a5" stroke-width="8"/>
-    <rect x="349" y="240" width="312" height="180" rx="6"
-          fill="url(#fbScreen)"/>
-
-    <text x="505" y="270" text-anchor="middle"
-          font-size="19" font-weight="bold" fill="white">
-      CYBER SECURITY
-    </text>
-
-    <!-- SCREEN SECURITY ICON -->
-    <path d="M500 285 L540 300 L535 335 Q530 357 500 370
-             Q470 357 465 335 L460 300 Z"
-          fill="#ffffff"/>
-    <path d="M480 324 L495 338 L522 310"
-          fill="none" stroke="#0877c9" stroke-width="6"/>
-
-    <text x="505" y="400" text-anchor="middle"
-          font-size="12" fill="#ffffff">
-      SYSTEM PROTECTION ACTIVE
-    </text>
-
-    <!-- COMPUTER STAND -->
-    <path d="M465 435 L545 435 L555 475 L455 475 Z"
-          fill="#526d87"/>
-    <rect x="410" y="475" width="190" height="14" rx="7"
-          fill="#243f5b"/>
-
-    <!-- KEYBOARD -->
-    <rect x="385" y="500" width="245" height="28" rx="7"
-          fill="#385c7b"/>
-    <path d="M405 510 H610 M405 518 H610"
-          stroke="#c2e4f9" stroke-width="3"
-          stroke-dasharray="12 7"/>
-
-    <!-- TABLE -->
-    <rect x="285" y="535" width="430" height="15" rx="7"
-          fill="#0755a5"/>
-
-    <!-- SPEECH BUBBLES -->
-    <rect x="35" y="25" width="300" height="100" rx="18"
-          fill="white" stroke="#0877c9" stroke-width="4"/>
-    <path d="M180 125 L200 150 L220 125"
-          fill="white" stroke="#0877c9" stroke-width="3"/>
-    <text x="185" y="65" text-anchor="middle"
-          font-size="19" font-weight="bold" fill="#0755a5">
-      Have you heard about
-    </text>
-    <text x="185" y="91" text-anchor="middle"
-          font-size="20" font-weight="bold" fill="#0755a5">
-      FARTHER BRO?
-    </text>
-
-    <rect x="665" y="25" width="300" height="100" rx="18"
-          fill="white" stroke="#0877c9" stroke-width="4"/>
-    <path d="M790 125 L810 150 L830 125"
-          fill="white" stroke="#0877c9" stroke-width="3"/>
-    <text x="815" y="65" text-anchor="middle"
-          font-size="18" font-weight="bold" fill="#0755a5">
-      Yes! Technology and
-    </text>
-    <text x="815" y="91" text-anchor="middle"
-          font-size="18" font-weight="bold" fill="#0755a5">
-      cybersecurity innovation!
-    </text>
-
-    <!-- BOTTOM CAPTION -->
-    <text x="500" y="610" text-anchor="middle"
-          font-size="23" font-weight="bold" fill="#0755a5">
-      FARTHER BRO | DIGITAL SECURITY
-    </text>
-  </svg>
-  </div>
-
-  <!-- CONVERSATION -->
-  <h3 style="text-align:center;color:#0755a5;font-size:27px">
-    💬 THE FARTHER BRO CONVERSATION
-  </h3>
-
-  <div class="conversation">
-    <div class="talk-card">
-      <h4>👨 Person 1</h4>
-      "Have you heard about FARTHER BRO? I've seen
-      the work they do in software development
-      and cybersecurity."
-    </div>
-
-    <div class="talk-card">
-      <h4>👨 Person 2</h4>
-      "Yes! I understand they also mentor people
-      interested in technology and digital security."
-    </div>
-
-    <div class="talk-card">
-      <h4>👨 Person 1</h4>
-      "That's impressive! Their areas include network
-      protection, data security and website security."
-    </div>
-
-    <div class="talk-card">
-      <h4>👨 Person 2</h4>
-      "Technology needs security. Protecting digital
-      systems is essential for modern businesses!"
-    </div>
-  </div>
-
-  <!-- CYBERSECURITY CAPABILITIES -->
-  <h3 style="text-align:center;color:#0755a5;font-size:28px">
-    CYBERSECURITY DOMAINS & CAPABILITIES
-  </h3>
-
-  <div class="cyber-grid">
-
-    <div class="cyber-card">
-      <span class="cyber-icon">🛡️</span>
-      <h4>Network Security</h4>
-      <p>Network architecture, access control, traffic monitoring and infrastructure protection.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">🔐</span>
-      <h4>Data Protection</h4>
-      <p>Data confidentiality, encryption principles, secure storage and information integrity.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">🌐</span>
-      <h4>Web Security</h4>
-      <p>Secure web applications, authentication, access management and application security.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">🔎</span>
-      <h4>Vulnerability Assessment</h4>
-      <p>Identifying potential security weaknesses and evaluating technical risks.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">💻</span>
-      <h4>Penetration Testing</h4>
-      <p>Authorized security testing to assess system resilience and identify exploitable weaknesses.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">⚙️</span>
-      <h4>Secure Development</h4>
-      <p>Security-focused software architecture, secure coding and application development.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">📡</span>
-      <h4>Threat Intelligence</h4>
-      <p>Cyber threat analysis, risk awareness and security monitoring strategies.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">🔑</span>
-      <h4>Identity & Access</h4>
-      <p>Authentication, authorization and identity access management principles.</p>
-    </div>
-
-    <div class="cyber-card">
-      <span class="cyber-icon">🏢</span>
-      <h4>Security Consulting</h4>
-      <p>Security strategy, risk management and digital infrastructure assessment.</p>
-    </div>
-
-  </div>
-
-  <!-- TECHNICAL ENVIRONMENT -->
-  <div class="cyber-terminal">
-    <h3>💻 CYBERSECURITY TECHNICAL ENVIRONMENT</h3>
-    <code>
-      &gt; FARTHER BRO | CYBERSECURITY<br>
-      &gt; Domain: Network Security<br>
-      &gt; Domain: Web Application Security<br>
-      &gt; Domain: Information Security<br>
-      &gt; Domain: Vulnerability Management<br>
-      &gt; Domain: Secure Software Engineering<br>
-      &gt; Focus: Digital Risk Management<br>
-      &gt; Focus: Security Architecture<br>
-      &gt; Status: Continuous Security Improvement
-    </code>
-  </div>
-
-  <!-- FINAL BRAND MESSAGE -->
-  <div class="cyber-footer">
-    <div style="font-size:55px">🛡️ 💻 🔐</div>
-    <h3>FARTHER BRO</h3>
-    <p>
-      SOFTWARE DEVELOPMENT | CYBERSECURITY | TECHNOLOGY INNOVATION
-    </p>
-    <p>
-      Small beginnings lead to great achievements.
-    </p>
-    <p><strong>Building technology. Strengthening digital security.</strong></p>
-  </div>
-
-</div>
-</section>
-
-<!-- =============== END FARTHER BRO CYBERSECURITY =============== -->
-
-<section class="farther-computer">
-  <style>
-    .farther-computer {
-      background: linear-gradient(135deg,#071b35,#123d68);
-      padding: 45px 12px;
-      text-align: center;
-      color: white;
-      font-family: Arial,sans-serif;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .farther-computer h1 {
-      color: #00e5ff;
-      font-size: 32px;
-      letter-spacing: 3px;
-    }
-
-    .computer {
-      max-width: 650px;
-      margin: 30px auto;
-    }
-
-    .monitor {
-      background: #101820;
-      padding: 14px;
-      border: 8px solid #777;
-      border-radius: 18px;
-      box-shadow: 0 0 30px #00d9ff;
-    }
-
-    .screen {
-      min-height: 320px;
-      background: radial-gradient(circle,#123d60,#020810);
-      border-radius: 8px;
-      padding: 25px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      box-sizing: border-box;
-    }
-
-    .screen h2 {
-      color: #00ffcc;
-      font-size: 27px;
-    }
-
-    .screen p {
-      color: #fff;
-      font-size: 16px;
-    }
-
-    .screen .big-icon {
-      font-size: 85px;
-    }
-
-    .stand {
-      width: 75px;
-      height: 65px;
-      background: linear-gradient(90deg,#777,#ddd,#777);
-      margin: auto;
-    }
-
-    .base {
-      width: 190px;
-      height: 15px;
-      background: #aaa;
-      border-radius: 50%;
-      margin: auto;
-    }
-
-    .keyboard {
-      margin: 25px auto 0;
-      max-width: 480px;
-      padding: 15px;
-      background: #252b35;
-      border-radius: 12px;
-      display: grid;
-      grid-template-columns: repeat(10,1fr);
-      gap: 5px;
-      transform: perspective(250px) rotateX(12deg);
-    }
-
-    .keyboard span {
-      background: #64748b;
-      height: 19px;
-      border-radius: 3px;
-      box-shadow: 0 2px #111;
-    }
-
-    .keyboard span.space {
-      grid-column: span 4;
-    }
-
-    .mouse {
-      width: 45px;
-      height: 65px;
-      background: #aaa;
-      border-radius: 50% 50% 40% 40%;
-      margin: 15px 20px 0 auto;
-      position: relative;
-    }
-
-    .mouse:after {
-      content: "";
-      position: absolute;
-      width: 3px;
-      height: 20px;
-      background: #444;
-      top: 0;
-      left: 21px;
-    }
-
-    .computer-info {
-      margin: 35px auto 0;
-      max-width: 650px;
-    }
-
-    .computer-info h2 {
-      color: #00ffcc;
-    }
-
-    .computer-info p {
-      line-height: 1.7;
-    }
-
-    .tech-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .tech-tags span {
-      border: 1px solid #00e5ff;
-      padding: 10px 14px;
-      border-radius: 25px;
-      color: #00e5ff;
-    }
-
-    @media(max-width:480px) {
-      .screen {min-height:260px;}
-      .screen h2 {font-size:21px;}
-      .keyboard {gap:3px;padding:9px;}
-      .keyboard span {height:14px;}
-    }
-  </style>
-
-  <h1>FARTHER BRO</h1>
-  <p>MY DIGITAL TECHNOLOGY WORLD</p>
-
-  <div class="computer">
-    <div class="monitor">
-      <div class="screen">
-        <div class="big-icon">💻</div>
-        <h2>FARTHER BRO TECHNOLOGY</h2>
-        <p>SOFTWARE DEVELOPMENT</p>
-        <p>CYBERSECURITY | INNOVATION</p>
-        <p>Building Digital Solutions</p>
-        <p style="color:#00ffcc">SYSTEM STATUS: ONLINE ●</p>
-      </div>
-    </div>
-
-    <div class="stand"></div>
-    <div class="base"></div>
-
-    <div class="keyboard">
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span class="space"></span><span></span><span></span>
-    </div>
-
-    <div class="mouse"></div>
-  </div>
-
-  <div class="computer-info">
-    <h2>WELCOME TO MY DIGITAL WORLD</h2>
-    <p>
-      Discover technology, software engineering,
-      cybersecurity and innovative digital systems
-      developed under the FARTHER BRO brand.
-    </p>
-
-    <div class="tech-tags">
-      <span>💻 Software</span>
-      <span>🔐 Cybersecurity</span>
-      <span>🌐 Web Design</span>
-      <span>⚙️ IT Solutions</span>
-    </div>
-  </div>
-</section>
         
 
 
