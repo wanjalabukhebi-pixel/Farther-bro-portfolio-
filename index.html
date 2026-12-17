@@ -1129,4 +1129,117 @@
 
 </section>
 
+  
+export default {
+  async fetch(request, env) {
+    const allowedOrigin =
+      "https://wanjalabukhebi-pixel.github.io";
+
+    const origin = request.headers.get("Origin");
+
+    const headers = {
+      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Content-Type": "application/json"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers });
+    }
+
+    if (origin !== allowedOrigin) {
+      return new Response("Not allowed", { status: 403 });
+    }
+
+    if (request.method !== "POST") {
+      return new Response("Method not allowed", {
+        status: 405,
+        headers
+      });
+    }
+
+    try {
+      const body = await request.json();
+      const question = String(body.message || "").trim();
+
+      if (!question || question.length > 2000) {
+        return Response.json(
+          { error: "Enter a question under 2000 characters." },
+          { status: 400, headers }
+        );
+      }
+
+      const systemPrompt = `
+You are FARTHER BRO AI, the official digital
+assistant for FARTHER BRO.
+
+ABOUT FARTHER BRO:
+- Founder: Bukhebi Bramwel.
+- Location: Bungoma County, Kenya.
+- Brand: FARTHER BRO.
+- Motto: Small Beginnings Lead to Great Achievements.
+- Services: Website design, software development,
+  digital solutions, CV design, creative digital
+  design and technology guidance.
+- Website: https://wanjalabukhebi-pixel.github.io/Farther-bro-portfolio/
+- Contact: +254757349364.
+- Email: wanjalabukhebi@gmail.com.
+
+RULES:
+1. Answer in friendly, professional English.
+2. You may also answer in Kiswahili.
+3. Answer general knowledge questions.
+4. Explain FARTHER BRO accurately.
+5. Never invent achievements, qualifications,
+   clients, awards or company registration.
+6. If you do not know a fact, say so.
+7. Do not promise discounts or refunds.
+8. Keep answers clear and helpful.
+`;
+
+      const result = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.GROQ_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-oss-120b",
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: question }
+            ],
+            temperature: 0.5,
+            max_tokens: 700
+          })
+        }
+      );
+
+      const data = await result.json();
+
+      if (!result.ok) {
+        return Response.json(
+          { error: "AI service is temporarily unavailable." },
+          { status: 502, headers }
+        );
+      }
+
+      return Response.json({
+        answer: data.choices?.[0]?.message?.content ||
+          "Sorry, no answer was generated."
+      }, { headers });
+
+    } catch (error) {
+      return Response.json(
+        { error: "Something went wrong. Try again." },
+        { status: 500, headers }
+      );
+    }
+  }
+};
+
+
                                         </html>
