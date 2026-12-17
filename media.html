@@ -132,3 +132,128 @@ Chat with me on WhatsApp
 </body>
 </html>
 
+
+export default {
+  async fetch(request, env) {
+    const allowedOrigin =
+      "https://wanjalabukhebi-pixel.github.io";
+
+    const origin = request.headers.get("Origin");
+
+    const headers = {
+      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Content-Type": "application/json"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers });
+    }
+
+    if (origin !== allowedOrigin) {
+      return Response.json(
+        { error: "Website not authorized." },
+        { status: 403, headers }
+      );
+    }
+
+    if (request.method !== "POST") {
+      return Response.json(
+        { error: "Use POST." },
+        { status: 405, headers }
+      );
+    }
+
+    try {
+      const body = await request.json();
+      const question = String(body.message || "").trim();
+
+      if (!question || question.length > 2000) {
+        return Response.json(
+          { error: "Please enter a question under 2000 characters." },
+          { status: 400, headers }
+        );
+      }
+
+      if (!env.GROQ_API_KEY) {
+        throw new Error("Missing API secret");
+      }
+
+      const systemPrompt = `
+You are FARTHER BRO AI, the official digital assistant
+for FARTHER BRO.
+
+BRAND INFORMATION:
+Founder: Bukhebi Bramwel.
+Location: Bungoma County, Kenya.
+Brand: FARTHER BRO.
+Motto: Small Beginnings Lead to Great Achievements.
+Website: https://wanjalabukhebi-pixel.github.io/Farther-bro-portfolio/
+Email: wanjalabukhebi@gmail.com
+WhatsApp: +254757349364
+
+SERVICES:
+Website design, software development, software systems,
+CV design, creative digital design, mobile app exploration
+and technology guidance.
+
+FACTS:
+FARTHER BRO is a personal technology brand, not a
+registered company according to the information supplied.
+
+INSTRUCTIONS:
+- Answer general knowledge questions.
+- Answer questions about FARTHER BRO accurately.
+- Support English and Kiswahili.
+- Be friendly, professional and clear.
+- Never invent achievements, clients or qualifications.
+- Never claim to have browsed the internet.
+- Admit when information is unknown.
+- Do not invent prices or promise discounts.
+`;
+
+      const aiResponse = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.GROQ_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-oss-120b",
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: question }
+            ],
+            temperature: 0.5,
+            max_tokens: 700
+          })
+        }
+      );
+
+      const result = await aiResponse.json();
+
+      if (!aiResponse.ok) {
+        return Response.json(
+          { error: "AI service unavailable. Try again later." },
+          { status: 502, headers }
+        );
+      }
+
+      return Response.json({
+        answer: result.choices?.[0]?.message?.content ||
+          "Sorry, I could not generate an answer."
+      }, { headers });
+
+    } catch (error) {
+      return Response.json(
+        { error: "Connection problem. Check the AI configuration." },
+        { status: 500, headers }
+      );
+    }
+  }
+};
+
+
