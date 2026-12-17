@@ -1,0 +1,62 @@
+export default {
+  async fetch(request, env) {
+    const headers = {
+      "Access-Control-Allow-Origin": "https://wanjalabukhebi-pixel.github.io",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers });
+    }
+
+    if (request.method !== "POST") {
+      return Response.json(
+        { error: "POST requests only." },
+        { status: 405, headers }
+      );
+    }
+
+    try {
+      const { message } = await request.json();
+
+      if (!message || typeof message !== "string" || !message.trim()) {
+        return Response.json(
+          { error: "Please enter a message." },
+          { status: 400, headers }
+        );
+      }
+
+      const result = await env.AI.run(
+        "reflection-ai/beam-1.0-501b-a23b",
+        {
+          messages: [
+            {
+              role: "system",
+              content: "You are FARTHER BRO AI, the digital assistant for FARTHER BRO in Kenya. Help users with website design, programming, software development, IT, technology and general questions. Be friendly, helpful and accurate. Never invent business information."
+            },
+            {
+              role: "user",
+              content: message.trim()
+            }
+          ],
+          max_completion_tokens: 512,
+          reasoning_effort: "low"
+        }
+      );
+
+      const answer =
+        result.choices?.[0]?.message?.content ||
+        result.response ||
+        "Sorry, I could not generate an answer.";
+
+      return Response.json({ answer }, { headers });
+
+    } catch (error) {
+      return Response.json(
+        { error: "FARTHER BRO AI error: " + error.message },
+        { status: 500, headers }
+      );
+    }
+  }
+};
